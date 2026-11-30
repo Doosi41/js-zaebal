@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111216">
+  <meta name="description" content="Конвертер игровых валют паддока Формулы-1.">
+  <title>F1 Paddock — конвертер валют</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="F1 Paddock — главная">
+      <span class="brand-mark">F1</span>
+      <span class="brand-name">PADDOCK<span>GAME ECONOMY</span></span>
+    </a>
+    <span class="season-tag"><span class="status-dot"></span> СЕЗОН 2026</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="eyebrow">ПАДДОК · ОБМЕН ВАЛЮТ</p>
+      <h1>ТВОЙ БЮДЖЕТ.<br><span>ТВОИ ПРАВИЛА.</span></h1>
+      <p class="intro-copy">Меняй игровые валюты, планируй апгрейды и выводи команду на первое место.</p>
+    </section>
+
+    <section class="converter panel" aria-labelledby="converter-title">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">БЫСТРЫЙ РАСЧЁТ</p>
+          <h2 id="converter-title">Конвертер</h2>
+        </div>
+        <span class="live-label"><span class="status-dot"></span> КУРСЫ ПАДДОКА</span>
+      </div>
+
+      <form id="converter-form">
+        <div class="fields">
+          <label class="currency-field">
+            <span class="field-label">У МЕНЯ ЕСТЬ</span>
+            <span class="input-wrap">
+              <input id="amount" name="amount" type="number" min="0" step="any" value="100" inputmode="decimal" aria-label="Сумма для конвертации">
+              <select id="from-currency" name="from" aria-label="Исходная валюта"></select>
+            </span>
+          </label>
+
+          <button class="swap-button" id="swap-button" type="button" aria-label="Поменять валюты местами" title="Поменять валюты местами">
+            <span aria-hidden="true">⇄</span>
+          </button>
+
+          <label class="currency-field">
+            <span class="field-label">ПОЛУЧУ</span>
+            <span class="input-wrap result-wrap">
+              <output id="result" for="amount from-currency to-currency" aria-live="polite">—</output>
+              <select id="to-currency" name="to" aria-label="Целевая валюта"></select>
+            </span>
+          </label>
+        </div>
+        <p class="rate-note" id="rate-note" aria-live="polite">Загружаем курсы валют…</p>
+        <p class="error-message" id="error-message" role="alert" hidden></p>
+      </form>
+
+      <div class="converter-bottom">
+        <span><span class="status-dot"></span> ДЕМО-КУРСЫ · НЕ РЕАЛЬНЫЕ ДЕНЬГИ</span>
+        <span>КОМИССИЯ: 0%</span>
+      </div>
+    </section>
+
+    <section class="currency-section" aria-labelledby="currencies-title">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">ЭКОНОМИКА ИГРЫ</p>
+          <h2 id="currencies-title">Валюты паддока</h2>
+        </div>
+        <span class="currency-count" id="currency-count">ЗАГРУЗКА…</span>
+      </div>
+      <div class="currency-grid" id="currency-grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>F1 PADDOCK <span class="footer-divider">/</span> GAME ECONOMY</span>
+    <span>ВСЕ КУРСЫ УСЛОВНЫЕ И ХРАНЯТСЯ В JSON</span>
+  </footer>
+</body>
+</html>

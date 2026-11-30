@@ -1,0 +1,59 @@
+{
+  "baseCurrency": "CR",
+  "currencies": [
+    {
+      "code": "CR",
+      "name": "Командные кредиты",
+      "shortName": "Кредиты",
+      "symbol": "CR",
+      "description": "Базовый бюджет команды",
+      "valueInBase": 1,
+      "accent": "red"
+    },
+    {
+      "code": "PIT",
+      "name": "Пит-койны",
+      "shortName": "Пит-койны",
+      "symbol": "PIT",
+      "description": "Валюта гоночного уик-энда",
+      "valueInBase": 100,
+      "accent": "orange"
+    },
+    {
+      "code": "APX",
+      "name": "Апекс-поинты",
+      "shortName": "Апекс-поинты",
+      "symbol": "APX",
+      "description": "Награда за идеальный круг",
+      "valueInBase": 10,
+      "accent": "blue"
+    },
+    {
+      "code": "SPT",
+      "name": "Токены спонсора",
+      "shortName": "Токены",
+      "symbol": "SPT",
+      "description": "Бонусы за цели команды",
+      "valueInBase": 25,
+      "accent": "purple"
+    },
+    {
+      "code": "TRC",
+      "name": "Трофейные монеты",
+      "shortName": "Трофейные",
+      "symbol": "TRC",
+      "description": "Награда за победы и подиумы",
+      "valueInBase": 250,
+      "accent": "gold"
+    },
+    {
+      "code": "WTC",
+      "name": "Чипы аэродинамики",
+      "shortName": "Аэро-чипы",
+      "symbol": "WTC",
+      "description": "Ресурс для развития болида",
+      "valueInBase": 5,
+      "accent": "green"
+    }
+  ]
+}
