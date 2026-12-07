@@ -1,49 +1,29 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import type { Feed, Job, Source } from './types.ts';
+import { sourceHomes, type Feed, type Job, type Source } from './types.ts';
+import { loadSource } from './sources.ts';
 
-const upstream = {'Remote OK':'https://remoteok.com/api', Jobicy:'https://jobicy.com/api/jobs?limit=50'};
-const sources = Object.keys(upstream) as Source[];
+const sources = Object.keys(sourceHomes) as Source[];
 const cache = new Map<Source,{jobs:Job[]; next:number; status:Feed['sources'][number]['status']}>();
 const pending = new Map<Source,Promise<Job[]>>();
-const string = (value:unknown) => typeof value === 'string' ? value.trim() : '';
-const strings = (value:unknown) => (Array.isArray(value) ? value : [value]).map(string).filter(Boolean);
-
-function parse(source:Source, row:Record<string,unknown>): Job[] {
-  const remote = source === 'Remote OK';
-  const title = string(remote ? row.position : row.jobTitle);
-  const company = string(remote ? row.company : row.companyName);
-  const date = Date.parse(string(remote ? row.date : row.pubDate));
-  if (!title || !company || !Number.isFinite(date) || !string(row.url)) return [];
-  let url:URL;
-  try { url = new URL(string(row.url), upstream[source]); } catch { return []; }
-  if (url.protocol !== 'https:' || url.username || url.password ||
-      url.hostname.replace(/^www\./,'') !== new URL(upstream[source]).hostname) return [];
-  const range = [remote ? row.salary_min : row.salaryMin, remote ? row.salary_max : row.salaryMax]
-    .map(Number).filter(n => Number.isFinite(n) && n > 0);
-  const currency = remote ? 'USD' : string(row.salaryCurrency);
-  const amount = [...new Set(range)].map(n => n.toLocaleString('en')).join('–');
-  const period = remote ? '' : string(row.salaryPeriod);
-  return [{id:`${source}:${row.id ?? url.pathname}`, source, title, company, url:url.href,
-    date:new Date(date).toISOString(), location:string(remote ? row.location : row.jobGeo),
-    tags:strings(remote ? row.tags : [ ...strings(row.jobIndustry), ...strings(row.jobType) ]),
-    salary:amount ? [amount,currency,period && '/ ' + period].filter(Boolean).join(' ') : ''}];
-}
 
 async function refresh(source:Source) {
   const previous = cache.get(source);
   let retryDelay = 60_000;
   try {
-    const response = await fetch(upstream[source], {signal:AbortSignal.timeout(8000),headers:{'User-Agent':'GridJobs/0.1'}});
-    if (!response.ok) {
-      const retry = response.headers.get('retry-after');
-      if (retry) retryDelay = Math.max(retryDelay, (/^\d+$/.test(retry) ? Number(retry)*1000 : Date.parse(retry)-Date.now()) || 0);
-      throw new Error('Upstream unavailable');
-    }
-    const payload = await response.json();
-    const rows = source === 'Remote OK' ? payload : payload?.jobs;
-    if (!Array.isArray(rows)) throw new Error('Invalid feed');
-    const jobs = rows.flatMap(row => row && typeof row === 'object' ? parse(source,row) : []);
+    const signal = AbortSignal.timeout(9000);
+    const jobs = await loadSource(source, async url => {
+      const response = await fetch(url, {signal,headers:{'User-Agent':'GridJobs/0.2'}});
+      if (!response.ok) {
+        const retry = response.headers.get('retry-after');
+        if (retry) {
+          const delay = /^\d+$/.test(retry) ? Number(retry)*1000 : Date.parse(retry)-Date.now();
+          retryDelay = Math.max(retryDelay, delay || 0);
+        }
+        throw new Error('Upstream unavailable');
+      }
+      return response;
+    });
     cache.set(source,{jobs,status:'live',next:Date.now()+900_000});
     return jobs;
   } catch {
@@ -64,6 +44,7 @@ function collect(source:Source) {
 const files = new Map([
   ['/',['index.html','text/html; charset=utf-8']],
   ['/style.css',['style.css','text/css; charset=utf-8']],
+  ['/types.js',['dist/types.js','text/javascript; charset=utf-8']],
   ['/app.js',['dist/app.js','text/javascript; charset=utf-8']],
   ['/hero.webp',['public/hero.webp','image/webp']],
 ]);
@@ -74,7 +55,7 @@ createServer(async (req,res) => {
     const jobs = (await Promise.all(sources.map(collect))).flat().sort((a,b) => b.date.localeCompare(a.date));
     const seen = new Set<string>();
     const unique = jobs.filter(job => {
-      const key = [job.company,job.title,job.location].map(value => value.normalize('NFKC').toLowerCase().replace(/[\p{P}\s]+/gu,'')).join('|');
+      const key = !job.company ? job.id : [job.company,job.title,job.location].map(value => value.normalize('NFKC').toLowerCase().replace(/[\p{P}\s]+/gu,'')).join('|');
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
