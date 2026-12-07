@@ -1,6 +1,6 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { sourceHomes, type Feed, type Job, type Source } from './types.ts';
+import { isTechJob, sourceHomes, type Feed, type Job, type Source } from './types.ts';
 import { loadSource } from './sources.ts';
 
 const sources = Object.keys(sourceHomes) as Source[];
@@ -24,8 +24,9 @@ async function refresh(source:Source) {
       }
       return response;
     });
-    cache.set(source,{jobs,status:'live',next:Date.now()+900_000});
-    return jobs;
+    const techJobs = jobs.filter(isTechJob);
+    cache.set(source,{jobs:techJobs,status:'live',next:Date.now()+900_000});
+    return techJobs;
   } catch {
     const jobs = previous?.jobs ?? [];
     cache.set(source,{jobs,status:previous && previous.status !== 'unavailable' ? 'cached' : 'unavailable',next:Date.now()+retryDelay});

@@ -1,4 +1,4 @@
-import { listingURL, sourceHomes, type Feed, type Job } from './types.js';
+import { isInternship, isTechJob, listingURL, sourceHomes, type Feed, type Job } from './types.js';
 
 function get<T extends HTMLElement = HTMLElement>(id:string) {
   return document.getElementById(id) as T;
@@ -20,11 +20,9 @@ const categories = {
   'Data & Analytics': /\b(?:data[ -](?:anal\w*|engineer\w*|scien\w*|platform|visuali[sz]ation)|analytics|business intelligence|bi developer|statistician)\b/i,
   'DevOps & Infrastructure': /\b(?:devops|devsecops|sre|site reliability|cloud|infrastructure|systems administrat\w*|platform engineer|kubernetes)\b/i,
   'Cybersecurity': /\b(?:cyber[ -]?security|information security|security engineer|security analyst|cyber defense|appsec|infosec|penetration test\w*|blue team|red team)\b/i,
-  'Design & Creative': /\b(?:design\w*|ux|ui|creative|video|animat\w*|copywrit\w*|illustrat\w*)\b/i,
+  'UX & UI Design': /\b(?:ux|ui|product design|interaction design)\b/i,
   'Product & Project Management': /\b(?:product[ -](?:manag\w*|owner|lead|strateg\w*)|project[ -]manag\w*|program[ -]manag\w*|scrum master|agile coach)\b/i,
-  'Sales & Marketing': /\b(?:sales|marketing|account executive|business development|seo|growth market\w*|social media|demand generation)\b/i,
-  'Customer Support & Success': /\b(?:customer[ -](?:service|support|success)|technical support|help[ -]?desk|client success|kundenberater\w*)\b/i,
-  'Finance & Operations': /\b(?:finance|financial|accounting|accountant|operations|actuar\w*|procurement|payroll|controller|bookkeep\w*)\b/i,
+  'IT Support': /\b(?:technical support|it support|help[ -]?desk|it technician|desktop support)\b/i,
 };
 const salary = get<HTMLInputElement>('salary');
 const more = get<HTMLButtonElement>('more');
@@ -57,7 +55,7 @@ function card(job:Job) {
     else saved.set(job.id,job);
     try { localStorage.setItem('grid-saved',JSON.stringify([...saved.values()])); } catch {}
     if (favourites) { draw(); get('saved-link').focus(); }
-    else { updateBookmark(); get('saved-count').textContent = String(saved.size); }
+    else { updateBookmark(); get('saved-count').textContent = String([...saved.values()].filter(isTechJob).length); }
   };
   updateBookmark();
   head.append(make('strong',job.source),make('span',Number.isNaN(+date) ? '' : date.toLocaleDateString('en',{month:'short',day:'numeric'})),bookmark);
@@ -84,13 +82,16 @@ function draw() {
   const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const geo = locationFilter.value.toLowerCase().trim();
   const categoryPattern = Object.entries(categories).find(([name]) => name === category.value)?.[1];
-  const list = (favourites ? [...saved.values()] : jobs).filter(job => {
+  const internshipOnly = category.value === 'Internships & Apprenticeships';
+  const savedTechJobs = [...saved.values()].filter(isTechJob);
+  const list = (favourites ? savedTechJobs : jobs).filter(job => {
     const text = [job.title,job.company,...job.tags].join(' ').toLowerCase();
-    return (!categoryPattern || categoryPattern.test([job.title,...job.tags].join(' '))) &&
+    return (!internshipOnly || isInternship(job)) &&
+      (!categoryPattern || categoryPattern.test([job.title,...job.tags].join(' '))) &&
       (!source.value || job.source === source.value) && (!salary.checked || job.salary) &&
       job.location.toLowerCase().includes(geo) && terms.every(term => text.includes(term));
   });
-  get('saved-count').textContent = String(saved.size);
+  get('saved-count').textContent = String(savedTechJobs.length);
   get('board-title').textContent = favourites ? 'Saved jobs' : 'Jobs';
   get('count').textContent = loading && !favourites ? '' : 'Results: ' + list.length;
   const results = get('results');
@@ -135,6 +136,8 @@ async function load() {
 for (const name of Object.keys(categories)) {
   category.add(new Option(name,name));
 }
+
+category.add(new Option('Internships & Apprenticeships', 'Internships & Apprenticeships'));
 
 for (const [name, home] of Object.entries(sourceHomes)) {
   source.add(new Option(name,name));

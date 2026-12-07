@@ -32,3 +32,8 @@ Grid Jobs makes read-only requests and serves a recent sample from each source.
 The server caches successful downloads for 15 minutes and can serve cached
 listings if a source goes offline. Search and filters operate on this combined
 sample. The UI is in English and preserves the wording supplied by job boards.
+
+The server keeps technical roles and IT internships. It identifies them using
+job titles and source tags. The category menu includes an **Internships &
+Apprenticeships** view. Ambiguous listings without technical signals may be
+excluded.
