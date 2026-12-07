@@ -22,7 +22,7 @@ function parse(source:Source, row:Record<string,unknown>): Job[] {
   const range = [remote ? row.salary_min : row.salaryMin, remote ? row.salary_max : row.salaryMax]
     .map(Number).filter(n => Number.isFinite(n) && n > 0);
   const currency = remote ? 'USD' : string(row.salaryCurrency);
-  const amount = [...new Set(range)].map(n => n.toLocaleString('ru')).join('–');
+  const amount = [...new Set(range)].map(n => n.toLocaleString('en')).join('–');
   const period = remote ? '' : string(row.salaryPeriod);
   return [{id:`${source}:${row.id ?? url.pathname}`, source, title, company, url:url.href,
     date:new Date(date).toISOString(), location:string(remote ? row.location : row.jobGeo),

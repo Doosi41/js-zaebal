@@ -13,7 +13,7 @@ if ! node_ready; then
   export PATH="$HOME/.local/share/grid-jobs/node/bin:$PATH"
 fi
 if ! node_ready; then
-  printf '%s\n' 'Требуются Node.js 24+ и npm.' >&2
+  printf '%s\n' 'Node.js 24+ and npm are required.' >&2
   exit 1
 fi
 npm ci

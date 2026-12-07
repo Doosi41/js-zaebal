@@ -1,14 +1,14 @@
 # Grid Jobs
 
-Веб-агрегатор вакансий Remote OK и Jobicy. Сервер и клиент написаны на TypeScript.
+A remote job aggregator built with TypeScript for both the browser and the server.
 
 ```sh
 ./start.sh
 ```
 
-Откройте http://127.0.0.1:4176/. Чтобы сменить порт, укажите `PORT`.
-Требуются Node.js 24+ и npm. Скрипт ищет их в PATH, в указанном
-`NODE_BIN_DIR` или в `~/.local/share/grid-jobs/node/bin`.
+Open http://127.0.0.1:4176/. Set `PORT` to use another port.
+The launcher requires Node.js 24+ and npm. It checks `PATH`, `NODE_BIN_DIR`,
+and `~/.local/share/grid-jobs/node/bin`.
 
-Каждая карточка показывает источник и ведёт на оригинальное объявление.
-Избранное хранится в браузере. Изображение болида создано в ImageGen.
+Every job card credits its source and opens the original listing.
+Bookmarks are stored in your browser. The hero image was created with ImageGen.
