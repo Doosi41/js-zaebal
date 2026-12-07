@@ -1,4 +1,4 @@
-import type { Feed, Job } from './types';
+import { listingURL, sourceHomes, type Feed, type Job } from './types.js';
 
 function get<T extends HTMLElement = HTMLElement>(id:string) {
   return document.getElementById(id) as T;
@@ -54,16 +54,15 @@ function card(job:Job) {
   job.tags.slice(0,3).forEach(tag => chips.append(make('span',tag)));
   const foot = make('div','','job-footer');
   foot.append(make('span',job.salary || 'Salary not listed'));
-  try {
-    const url = new URL(job.url);
-    if (url.protocol === 'https:' && ['remoteok.com','jobicy.com'].includes(url.hostname.replace(/^www\./,''))) {
-      const link = make('a','View listing ↗');
-      link.href = url.href;
-      link.target = '_blank';
-      link.rel = 'noopener';
-      foot.append(link);
-    }
-  } catch {}
+  const url = listingURL(job.source,job.url);
+  if (url) {
+    const link = make('a','View listing ↗');
+    link.href = url.href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.setAttribute('aria-label', 'View listing on ' + job.source + ': ' + job.title);
+    foot.append(link);
+  }
   article.append(head,title,make('p',job.location || 'Check the listing for location details','region'),chips,foot);
   return article;
 }
@@ -95,6 +94,7 @@ function tab(savedOnly:boolean) {
 async function load() {
   loading = true;
   retry.hidden = true;
+  get('feed-status').replaceChildren();
   draw();
   try {
     const response = await fetch('/api/jobs',{signal:AbortSignal.timeout(12000)});
@@ -102,7 +102,11 @@ async function load() {
     jobs = feed.jobs;
     failed = !response.ok;
     const labels = {live:'online',cached:'cached',unavailable:'unavailable'};
-    get('feed-status').textContent = feed.sources.map(entry => entry.name + ' · ' + labels[entry.status]).join(' / ');
+    get('feed-status').replaceChildren(...feed.sources.map(entry => {
+      const item = make('span', entry.name + ' · ' + labels[entry.status]);
+      item.dataset.status = entry.status;
+      return item;
+    }));
     retry.hidden = feed.sources.every(entry => entry.status === 'live');
   } catch {
     failed = true;
@@ -111,6 +115,13 @@ async function load() {
     loading = false;
     draw();
   }
+}
+
+for (const [name, home] of Object.entries(sourceHomes)) {
+  source.add(new Option(name,name));
+  const link = make('a',name);
+  link.href = home;
+  get('source-links').append(link);
 }
 
 get('all-link').onclick = () => tab(false);

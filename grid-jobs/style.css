@@ -8,3 +8,12 @@
 .results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.job{display:grid;grid-template-rows:auto 1fr auto auto auto;gap:9px;min-height:193px;padding:16px;background:#191619;border:1px solid var(--line);border-radius:6px}.job:hover{border-color:#754044}.metadata,.job-footer{display:flex;align-items:center;gap:8px;font-size:.75rem;color:var(--muted)}.metadata strong{border-left:2px solid var(--red);padding-left:6px;color:#ffb6ad}.bookmark{margin-left:auto;background:transparent;border:1px solid var(--line);border-radius:4px;color:#ff9185;width:34px;height:32px}.job-title h3{font-size:1.08rem;line-height:1.35;overflow-wrap:anywhere}.job-title p,.region{font-size:.83rem;color:var(--muted);overflow-wrap:anywhere}.chips{display:flex;flex-wrap:wrap;gap:4px;min-height:19px}.chips span{border:1px solid var(--line);border-radius:3px;padding:2px 5px;font-size:.67rem}.job-footer{justify-content:space-between;border-top:1px solid var(--line);padding-top:9px}.job-footer a{color:#ffa69a;font-weight:700;white-space:nowrap}.empty{grid-column:1/-1;color:var(--muted)}#more,#retry{background:#191619;color:inherit;border:1px solid var(--line);border-radius:4px;padding:8px 14px}#more{display:block;margin:24px auto 0}footer{color:var(--muted);border-top:1px solid var(--line);padding-block:20px;font-size:.8rem}
 @media(max-width:980px){.shell{width:calc(100% - 36px)}.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){header{min-height:60px}nav{gap:10px;font-size:.75rem}.hero{min-height:438px;margin-top:13px;align-items:end;background:linear-gradient(0deg,#100e10 6%,#100e10ed 38%,#100e1040 95%),url('/hero.webp') 60% top/auto 82% no-repeat #211116}.hero>div{padding:105px 18px 28px}h1{font-size:clamp(31px,11vw,59px)}.board{padding-top:25px}#filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.results{grid-template-columns:1fr}}
+
+.feed { flex-wrap: wrap; margin-block: 10px; }
+#feed-status, #source-links { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+#feed-status span { border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; }
+#feed-status [data-status="cached"], #feed-status [data-status="unavailable"] { color: #ffd1a3; }
+#source-links a:hover { text-decoration: underline; }
+footer { align-items: baseline; }
+footer b { flex-shrink: 0; }
+@media (max-width: 640px) { footer { flex-wrap: wrap; } }

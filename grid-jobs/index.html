@@ -13,14 +13,14 @@
 <section class="shell board" id="vacancies"><div class="board-head"><h2 id="board-title">Jobs</h2><p id="count" role="status"></p></div>
 <form id="filters">
 <label>Search<input type="search" id="query" placeholder="Role, company, or skill"></label>
-<label>Source<select id="source"><option value="">All sources</option><option>Remote OK</option><option>Jobicy</option></select></label>
+<label>Source<select id="source"><option value="">All sources</option></select></label>
 <label>Location<input type="search" id="location" placeholder="e.g. Europe"></label>
 <label class="check"><input type="checkbox" id="salary">With salary</label>
 </form>
-<div class="feed"><span id="feed-status"></span><button id="retry" hidden>Retry</button></div>
+<div class="feed"><div id="feed-status" aria-label="Source status"></div><button id="retry" hidden>Retry</button></div>
 <div id="results" class="results"></div><button id="more" hidden>Show more</button></section>
 </main>
-<footer class="shell"><b>GRID JOBS</b><span>Sources <a href="https://remoteok.com/">Remote OK</a> and <a href="https://jobicy.com/">Jobicy</a></span></footer>
+<footer class="shell"><b>GRID JOBS</b><nav id="source-links" aria-label="Job sources"></nav></footer>
 <script type="module" src="/app.js"></script>
 </body>
 </html>
