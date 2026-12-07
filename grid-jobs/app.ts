@@ -13,6 +13,19 @@ function make<K extends keyof HTMLElementTagNameMap>(tag:K, text = '', css = '')
 const query = get<HTMLInputElement>('query');
 const locationFilter = get<HTMLInputElement>('location');
 const source = get<HTMLSelectElement>('source');
+const category = get<HTMLSelectElement>('category');
+const categories = {
+  'AI & Machine Learning': /\b(?:ai|gen[ -]?ai|llms?|ml(?:ops)?|machine learning|deep learning|artificial intelligence|computer vision|nlp|data scien\w*)\b/i,
+  'Software Engineering': /\b(?:software[ -](?:engineer\w*|develop\w*)|developer\w*|front[ -]?end|back[ -]?end|full[ -]?stack|programming|mobile engineer|qa|test automation|web develop\w*)\b/i,
+  'Data & Analytics': /\b(?:data[ -](?:anal\w*|engineer\w*|scien\w*|platform|visuali[sz]ation)|analytics|business intelligence|bi developer|statistician)\b/i,
+  'DevOps & Infrastructure': /\b(?:devops|devsecops|sre|site reliability|cloud|infrastructure|systems administrat\w*|platform engineer|kubernetes)\b/i,
+  'Cybersecurity': /\b(?:cyber[ -]?security|information security|security engineer|security analyst|cyber defense|appsec|infosec|penetration test\w*|blue team|red team)\b/i,
+  'Design & Creative': /\b(?:design\w*|ux|ui|creative|video|animat\w*|copywrit\w*|illustrat\w*)\b/i,
+  'Product & Project Management': /\b(?:product[ -](?:manag\w*|owner|lead|strateg\w*)|project[ -]manag\w*|program[ -]manag\w*|scrum master|agile coach)\b/i,
+  'Sales & Marketing': /\b(?:sales|marketing|account executive|business development|seo|growth market\w*|social media|demand generation)\b/i,
+  'Customer Support & Success': /\b(?:customer[ -](?:service|support|success)|technical support|help[ -]?desk|client success|kundenberater\w*)\b/i,
+  'Finance & Operations': /\b(?:finance|financial|accounting|accountant|operations|actuar\w*|procurement|payroll|controller|bookkeep\w*)\b/i,
+};
 const salary = get<HTMLInputElement>('salary');
 const more = get<HTMLButtonElement>('more');
 const retry = get<HTMLButtonElement>('retry');
@@ -70,9 +83,11 @@ function card(job:Job) {
 function draw() {
   const terms = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const geo = locationFilter.value.toLowerCase().trim();
+  const categoryPattern = Object.entries(categories).find(([name]) => name === category.value)?.[1];
   const list = (favourites ? [...saved.values()] : jobs).filter(job => {
     const text = [job.title,job.company,...job.tags].join(' ').toLowerCase();
-    return (!source.value || job.source === source.value) && (!salary.checked || job.salary) &&
+    return (!categoryPattern || categoryPattern.test([job.title,...job.tags].join(' '))) &&
+      (!source.value || job.source === source.value) && (!salary.checked || job.salary) &&
       job.location.toLowerCase().includes(geo) && terms.every(term => text.includes(term));
   });
   get('saved-count').textContent = String(saved.size);
@@ -115,6 +130,10 @@ async function load() {
     loading = false;
     draw();
   }
+}
+
+for (const name of Object.keys(categories)) {
+  category.add(new Option(name,name));
 }
 
 for (const [name, home] of Object.entries(sourceHomes)) {
