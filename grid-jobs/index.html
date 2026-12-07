@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid Jobs — удалённые вакансии</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="shell"><a class="brand" href="/"><i aria-hidden="true">//</i> GRID<em>JOBS</em></a><nav aria-label="Основная навигация"><a id="all-link" href="#vacancies">Вакансии</a><a id="saved-link" href="#vacancies">Избранное <small id="saved-count">0</small></a></nav></header>
+<main>
+<section class="hero shell"><div><p class="eyebrow">УДАЛЁННЫЕ ВАКАНСИИ</p><h1>НА СТАРТ.<br><em>НА РАБОТУ.</em></h1><p class="intro">Удалённая работа из разных источников. Ищите по роли, компании или навыку и откликайтесь на сайте площадки.</p><a class="primary" href="#vacancies">Смотреть вакансии ↘</a></div></section>
+<section class="shell board" id="vacancies"><div class="board-head"><h2 id="board-title">Вакансии</h2><p id="count" role="status"></p></div>
+<form id="filters">
+<label>Поиск<input type="search" id="query" placeholder="Должность, компания, навык"></label>
+<label>Источник<select id="source"><option value="">Все источники</option><option>Remote OK</option><option>Jobicy</option></select></label>
+<label>География<input type="search" id="location" placeholder="Например, Europe"></label>
+<label class="check"><input type="checkbox" id="salary">С зарплатой</label>
+</form>
+<div class="feed"><span id="feed-status"></span><button id="retry" hidden>Повторить</button></div>
+<div id="results" class="results"></div><button id="more" hidden>Показать ещё</button></section>
+</main>
+<footer class="shell"><b>GRID JOBS</b><span>Ленты <a href="https://remoteok.com/">Remote OK</a> и <a href="https://jobicy.com/">Jobicy</a></span></footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

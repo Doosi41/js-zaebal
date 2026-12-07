@@ -1,6 +1,11 @@
 .telemetry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .chart-card { padding: 20px; }
 .chart-card h2 { margin: 0 0 18px; font: 700 23px/1 var(--display); text-transform: uppercase; }
-.chart-wrap { position: relative; height: 260px; }
+.chart { display: block; width: 100%; }
+.chart line { stroke: var(--line); }
+.chart text { fill: var(--muted); font-size: 13px; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; list-style: none; }
+.chart-legend li::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; background: #ff4540; }
+.chart-legend li + li::before { background: #ffac44; }
 .telemetry-note { margin-top: 20px; padding: 16px; border-left: 3px solid var(--orange); background: var(--surface); color: var(--muted); }
-@media (max-width: 700px) { .telemetry-grid { grid-template-columns: 1fr; }.chart-wrap { height: 230px; } }
+@media (max-width: 700px) { .telemetry-grid { grid-template-columns: 1fr; } }

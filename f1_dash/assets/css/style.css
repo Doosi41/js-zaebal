@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap');
-
 :root {
   color-scheme: dark;
   --bg: #0b0c0f;
@@ -11,8 +9,8 @@
   --red: #e10600;
   --orange: #ff6b35;
   --green: #35d07f;
-  --font: "Barlow", Arial, sans-serif;
-  --display: "Barlow Condensed", Impact, sans-serif;
+  --font: system-ui, sans-serif;
+  --display: "Arial Narrow", "Liberation Sans Narrow", "DejaVu Sans Condensed", system-ui, sans-serif;
   --radius: 12px;
   --page-width: 1240px;
 }

@@ -5,11 +5,14 @@
   <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">F1</span><span>PADDOCK<span class="brand-sub">RACE CONTROL</span></span></a><nav class="site-nav" aria-label="Основная навигация"><a href="index.html">Главная</a><a href="live.html">Live Timing</a><a href="teams.html">Команды</a><a href="drivers.html">Пилоты</a><a href="calendar.html">Календарь</a><a href="standings.html">Зачёт</a><a class="active" href="telemetry.html">Телеметрия</a><a href="radio.html">Радио</a><a href="history.html">История</a><a href="about.html">О проекте</a></nav></header>
   <main class="container section"><span class="eyebrow">Быстрее. Точнее. На пределе.</span><h1 class="page-title">Телеметрия</h1><p class="muted">Сравнение скорости и темпа на примере одного круга.</p>
     <div class="telemetry-grid" style="margin-top:28px">
-      <section class="card chart-card"><h2>Скорость · км/ч</h2><div class="chart-wrap"><canvas id="speedChart" aria-label="График скорости по дистанции круга"></canvas></div></section>
-      <section class="card chart-card"><h2>Темп по секторам · секунды</h2><div class="chart-wrap"><canvas id="sectorChart" aria-label="Сравнение времени прохождения секторов"></canvas></div></section>
+      <section class="card chart-card"><h2>Скорость · км/ч</h2><svg id="speedChart" class="chart" viewBox="0 0 480 244" role="img" aria-label="Скорость по дистанции. Оба пилота быстрее всего на отметке 2,1 км."></svg></section>
+      <section class="card chart-card"><h2>Темп по секторам · секунды</h2><svg id="sectorChart" class="chart" viewBox="0 0 480 244" role="img" aria-label="Время по секторам. Ферстаппен быстрее в первом и третьем, Норрис — во втором."></svg></section>
     </div>
-    <p class="telemetry-note">Графики построены на демонстрационных данных. Chart.js подключается напрямую через CDN; точки можно заменить данными вашего API.</p>
+    <ul class="chart-legend" aria-label="Легенда графиков"><li>Ферстаппен</li><li>Норрис</li></ul>
+    <p class="telemetry-note">Демонстрационные данные одного круга. Наведите указатель на точку или столбец, чтобы увидеть значение.</p>
   </main><footer class="footer">F1 Paddock · Телеметрия</footer>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script type="module" src="../assets/js/telemetry.js"></script>
+  <script type="module" src="../assets/js/telemetry.js"></script>
   <script src="../assets/js/modal.js"></script>
+  <link rel="stylesheet" href="../assets/css/paddock.css">
+  <script type="module" src="../assets/js/paddock.js"></script>
 </body></html>

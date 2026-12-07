@@ -22,6 +22,7 @@ function list(items) {
 // Detail: показывает подробности одного пилота в модальном окне
 function detail(id) {
   const driver = drivers.find((item) => item.id === id);
+  if (!driver) return;
 
   driverDetail.innerHTML = `
     <div class="driver-detail-head" style="--team:${driver.teamColor}">
@@ -62,7 +63,10 @@ driverModal.addEventListener('click', (event) => {
 
 // Загружаем JSON и выводим список
 fetch('../assets/data/drivers.json')
-  .then((response) => response.json())
+  .then((response) => {
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  })
   .then((data) => {
     drivers = data;
     list(drivers);

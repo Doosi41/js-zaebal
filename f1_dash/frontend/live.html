@@ -4,44 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live Timing — F1 Paddock</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/css/style.css">
 <link rel="stylesheet" href="../assets/css/live.css">
 <style>
 :root{--bg:#0c0d10;--row:#14161b;--row2:#101216;--line:#23262e;--text:#eceff4;--muted:#8b93a1;--s1:#e5484d;--s2:#3b82f6;--s3:#f5c518;--pur:#c77dff;--grn:#3ecf5a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:400 14px/1.3 Barlow,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:400 14px/1.3 var(--font)}
 .top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line)}
 .sess small{display:block;color:var(--muted);font-size:13px}
-.sess b{font:700 24px/1.1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
-.flag{font:700 18px "Barlow Condensed",sans-serif;padding:3px 10px;border-radius:5px;margin-left:10px;vertical-align:2px}
+.sess b{font:700 24px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.flag{font:700 18px var(--display);padding:3px 10px;border-radius:5px;margin-left:10px;vertical-align:2px}
 .f-GREEN{background:#1f8f3f}.f-YELLOW{background:#f5c518;color:#111}.f-RED{background:#d62828}
 .f-SC,.f-VSC{background:#f5c518;color:#111}.f-CHEQUERED{background:#eee;color:#111}
 .wx{display:flex;flex-wrap:wrap;gap:6px 22px;margin-left:auto}
 .wx div small{display:block;color:var(--muted);font-size:12px}
-.wx div b{font:600 17px "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.wx div b{font:600 17px var(--display);font-variant-numeric:tabular-nums}
 #note{margin:0;padding:8px 20px;background:#3a2a1c;color:#ffc857}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,36%);gap:18px;padding:16px 20px;align-items:start}
 .board{overflow-x:auto}
 .r{display:grid;grid-template-columns:112px 52px 44px 92px 92px 84px 84px minmax(250px,1fr);align-items:center;gap:6px;padding:0 8px;min-width:820px}
-.hd{color:var(--muted);font:500 13px Barlow,sans-serif;height:30px;border-bottom:1px solid var(--line)}
+.hd{color:var(--muted);font:500 13px var(--font);height:30px;border-bottom:1px solid var(--line)}
 .row{height:30px;background:var(--row);border-bottom:1px solid var(--bg);cursor:pointer;font-variant-numeric:tabular-nums}
 .row:nth-child(even){background:var(--row2)}
 .row:hover,.row.sel{background:#1f2330}
 .row:focus-visible{outline:2px solid var(--s2);outline-offset:-2px}
 .tag{display:flex;gap:4px}
-.tag b{font:700 16px/22px "Barlow Condensed",sans-serif;height:22px;border-radius:3px;text-align:center}
+.tag b{font:700 16px/22px var(--display);height:22px;border-radius:3px;text-align:center}
 .tag .p{width:26px;color:#fff}
 .tag .n{flex:1;border:1.5px solid;background:#0c0d10;letter-spacing:.03em}
 .up{color:var(--grn)}.dn{color:#ff5a5f}.fl{color:var(--muted)}
 .team{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}
 .team i{width:6px;height:18px;border-radius:2px}
-.pit{background:#e5484d;color:#fff;font:700 13px "Barlow Condensed",sans-serif;padding:2px 9px;border-radius:10px;justify-self:start}
+.pit{background:#e5484d;color:#fff;font:700 13px var(--display);padding:2px 9px;border-radius:10px;justify-self:start}
 .ov{color:var(--pur)}.pb{color:var(--grn)}
 .ty{display:flex;gap:7px}
 .ty span{display:flex;align-items:center;gap:3px;min-width:34px;color:var(--muted);font-size:13px}
-.ty u{text-decoration:none;width:17px;height:17px;border-radius:50%;border:2.5px solid;font:700 9px/12px "Barlow Condensed",sans-serif;text-align:center;color:var(--text)}
+.ty u{text-decoration:none;width:17px;height:17px;border-radius:50%;border:2.5px solid;font:700 9px/12px var(--display);text-align:center;color:var(--text)}
 .ty .e u{border-color:#2a2d35;color:transparent}
 .map{background:#000;border:1px solid var(--line);border-radius:8px;padding:8px;position:sticky;top:12px}
 #map{width:100%;aspect-ratio:1.1;display:block}
@@ -64,7 +62,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,36%);gap:18px
   <div class="sess"><small id="gp">Подключение…</small><b id="lapline">–</b><span class="flag" id="flag" hidden></span></div>
   <div class="wx" id="wx"></div>
 </div>
-<p id="note" hidden></p>
+<p id="note" role="status" hidden></p>
 <main>
   <div class="board">
     <div class="r hd"><span>Пилот</span><span>Изм.</span><span>Команда</span><span>Последний круг</span><span>Лучший круг</span><span>Отрыв</span><span>Интервал</span><span>Шины</span></div>
@@ -81,11 +79,11 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,36%);gap:18px
 /* ================= НАСТРОЙКИ БЭКЕНДА ================= */
 const CFG = {
   API: 'http://localhost:8080/api',
-  POLL_MS: 2000,          // как часто опрашивать
-  MOCK_FALLBACK: true     // если бэк не отвечает - демо-гонка
+  POLL_MS: 2000,
+  USE_API: new URLSearchParams(location.search).get('mode') === 'api'
 };
 /*
-  Контракт (JSON). Правь только api и normalize() ниже, если у тебя другие поля.
+  Контракт JSON для режима ?mode=api.
 
   GET /api/session
     { "name":"Bahrain GP: Race", "flag":"GREEN|YELLOW|RED|SC|VSC|CHEQUERED",
@@ -107,7 +105,11 @@ const CFG = {
   GET /api/positions   (те же координаты, что в /track)
     [ { "driver":"VER", "x":123.4, "y":-55.2 } ]
 */
-async function get(p){ const r = await fetch(CFG.API + p); if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+async function get(path) {
+  const response = await fetch(CFG.API + path, { signal: AbortSignal.timeout(3000) });
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  return response.json();
+}
 const api = {
   session: () => get('/session'), standings: () => get('/standings'),
   track: () => get('/track'), positions: () => get('/positions')
@@ -126,7 +128,7 @@ function renderSession(s){
   $('#gp').textContent = s.name || 'Сессия';
   const left = s.totalLaps != null && s.lap != null ? ` (осталось ${Math.max(s.totalLaps - s.lap, 0)})` : '';
   $('#lapline').textContent = `${s.clock || ''} Круг: ${s.lap ?? '–'}/${s.totalLaps ?? '–'}${left}`;
-  const f = $('#flag'); f.hidden = !s.flag || s.flag === 'GREEN' && false;
+  const f = $('#flag'); f.hidden = !s.flag;
   f.className = 'flag f-' + (s.flag || 'GREEN');
   f.textContent = ({ GREEN:'Зелёный флаг', YELLOW:'Жёлтый флаг', RED:'Красный флаг', SC:'Машина безопасности', VSC:'Режим VSC', CHEQUERED:'Клетчатый флаг' })[s.flag] || s.flag || '';
   const w = s.weather || {};
@@ -138,21 +140,25 @@ function renderSession(s){
 }
 
 function renderRows(rows){
+  const focusedDriver = document.activeElement?.closest('#rows .row')?.dataset.d;
   S.lastStand = rows;
   $('#rows').innerHTML = rows.map(r => {
-    const col = r.color || '#888';
+    const col = /^#[0-9a-f]{6}$/i.test(r.color) ? r.color : '#888';
     const diff = r.diff > 0 ? `<span class="up">▲${r.diff}</span>` : r.diff < 0 ? `<span class="dn">▼${-r.diff}</span>` : `<span class="fl">–</span>`;
     const ty = Array.from({ length:6 }, (_, i) => {
       const t = (r.tyres || [])[i];
-      return t ? `<span><b style="font-weight:500">${t.laps}</b><u style="border-color:${TYRE[t.c] || '#888'}">${esc(t.c)}</u></span>` : `<span class="e"><b>0</b><u></u></span>`;
+      return t ? `<span><b style="font-weight:500">${esc(t.laps)}</b><u style="border-color:${TYRE[t.c] || '#888'}">${esc(t.c)}</u></span>` : `<span class="e"><b>0</b><u></u></span>`;
     }).join('');
-    const last = r.status ? `<span class="pit">${esc(r.status)}</span>` : `<span class="${r.lastLapFlag === 'overall' ? 'ov' : r.lastLapFlag === 'personal' ? 'pb' : ''}">${lapStr(r.lastLap)}</span>`;
-    return `<div class="r row${S.sel === r.driver ? ' sel' : ''}" data-d="${esc(r.driver)}" tabindex="0">
-      <div class="tag"><b class="p" style="background:${col}">${r.pos}</b><b class="n" style="color:${col};border-color:${col}">${esc(r.driver)}</b></div>
+    const last = r.status ? `<span class="pit">${esc(r.status)}</span>` : `<span class="${r.lastLapFlag === 'overall' ? 'ov' : r.lastLapFlag === 'personal' ? 'pb' : ''}">${esc(lapStr(r.lastLap))}</span>`;
+    return `<div class="r row${S.sel === r.driver ? ' sel' : ''}" data-d="${esc(r.driver)}" tabindex="0" role="button" aria-pressed="${S.sel === r.driver}">
+      <div class="tag"><b class="p" style="background:${col}">${esc(r.pos)}</b><b class="n" style="color:${col};border-color:${col}">${esc(r.driver)}</b></div>
       ${diff}<div class="team"><i style="background:${col}"></i>${esc((r.team || '').slice(0, 9))}</div>
-      ${last}<span>${lapStr(r.bestLap)}</span><span>${r.pos === 1 ? '–' : gapStr(r.gap)}</span><span>${r.pos === 1 ? '–' : gapStr(r.interval)}</span>
+      ${last}<span>${esc(lapStr(r.bestLap))}</span><span>${r.pos === 1 ? '–' : esc(gapStr(r.gap))}</span><span>${r.pos === 1 ? '–' : esc(gapStr(r.interval))}</span>
       <div class="ty">${ty}</div></div>`;
   }).join('');
+  if (focusedDriver !== undefined) {
+    [...$('#rows').children].find(row => row.dataset.d === focusedDriver)?.focus({ preventScroll: true });
+  }
 }
 function pick(e){
   const el = e.target.closest('.row'); if(!el) return;
@@ -185,7 +191,7 @@ function drawMap(cars){
     }
   }
   const colors = Object.fromEntries(S.lastStand.map(r => [r.driver, r.color || '#888']));
-  g.font = '600 10px Barlow, sans-serif'; g.textAlign = 'center';
+  g.font = '600 10px sans-serif'; g.textAlign = 'center';
   cars.forEach(c => {
     const [x, y] = P(c.x, c.y), col = colors[c.driver] || '#888', sel = S.sel === c.driver;
     g.fillStyle = col; g.strokeStyle = sel ? '#fff' : '#000'; g.lineWidth = sel ? 2.5 : 1.5;
@@ -236,30 +242,51 @@ function mockTick(){
 }
 
 /* ================= ЦИКЛ ОПРОСА ================= */
-function showNote(t){ const n = $('#note'); n.textContent = t; n.hidden = !t; }
-async function tick(){
-  try {
-    let session, rows, cars;
-    if(S.mock){ ({ session, rows, cars } = mockTick()); }
-    else { [session, rows, cars] = await Promise.all([api.session(), api.standings(), api.positions()]); }
-    renderSession(session); renderRows(rows); drawMap(cars);
-  } catch(e){
-    if(CFG.MOCK_FALLBACK && !S.mock){
-      S.mock = true; S.track = M.track;
-      showNote(`Сервер недоступен по адресу ${CFG.API}. Показана демонстрационная гонка.`);
-      return tick();
-    }
-    showNote(`Ошибка запроса: ${e.message}`);
-  }
+function showNote(text) {
+  const note = $('#note');
+  note.textContent = text;
+  note.hidden = !text;
 }
-async function init(){
-  try { S.track = await api.track(); }
-  catch(e){ if(!CFG.MOCK_FALLBACK){ showNote(`Сервер недоступен по адресу ${CFG.API}.`); } else { S.mock = true; S.track = M.track; showNote(`Сервер недоступен по адресу ${CFG.API}. Показана демонстрационная гонка.`); } }
-  await tick();
-  setInterval(tick, CFG.POLL_MS);
+
+function startDemo(message) {
+  S.mock = true;
+  S.track = M.track;
+  showNote(message);
+}
+
+async function tick() {
+  let snapshot;
+  if (!S.mock) {
+    try {
+      const [session, rows, cars] = await Promise.all([api.session(), api.standings(), api.positions()]);
+      snapshot = { session, rows, cars };
+    } catch {
+      startDemo('Связь с API потеряна. Запущена демонстрационная гонка.');
+    }
+  }
+  const { session, rows, cars } = snapshot ?? mockTick();
+  renderSession(session);
+  renderRows(rows);
+  drawMap(cars);
+  setTimeout(tick, CFG.POLL_MS);
+}
+
+async function init() {
+  if (CFG.USE_API) {
+    try {
+      S.track = await api.track();
+    } catch {
+      startDemo('API недоступен. Запущена демонстрационная гонка.');
+    }
+  } else {
+    startDemo('Деморежим · симуляция гонки');
+  }
+  tick();
 }
 init();
 </script>
   <script src="../assets/js/modal.js"></script>
+  <link rel="stylesheet" href="../assets/css/paddock.css">
+  <script type="module" src="../assets/js/paddock.js"></script>
 </body>
 </html>

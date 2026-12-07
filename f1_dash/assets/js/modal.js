@@ -22,7 +22,7 @@ document.body.insertAdjacentHTML('beforeend', `
         <label for="modalPhone">Телефон</label>
         <input id="modalPhone" name="phone" type="tel" autocomplete="tel" placeholder="+7 700 123-45-67" required>
 
-        <button class="site-modal-submit" type="submit">Отправить</button>
+        <button class="site-modal-submit" type="submit">Проверить данные</button>
         <p class="site-modal-status" id="modalStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
